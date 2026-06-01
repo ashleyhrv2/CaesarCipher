@@ -1,0 +1,51 @@
+package javaPack;
+
+public class Main 
+{
+	public static String allEncodings(String msg) 
+	{
+		String out = "";
+		int count = 0;
+		while (count < 26) 
+		{
+			String line = "";
+			int i = 0;
+			while (i < msg.length()) 
+			{
+				String letter = msg.substring(i, i+1);
+				int num = letterToNum(letter);
+				int newnum = num + count;
+				
+				if (i == msg.length() - 1)
+				{
+					newnum = newnum + 3;
+				String newlet = numToLetter(newnum);
+				line = line + newlet;
+				i = i + 1;
+				}
+		    }
+			
+			out = out + line;
+			if (count < 25)
+			{
+				out = out + "\n";
+			count = count + 1;
+			}
+		 }
+
+		        return out;
+	}
+
+	private static int letterToNum(String letter)
+	{
+		return letter.charAt(0) - 'A';
+	}
+	
+	private static String numToLetter(int num) 
+	{
+		char c = (char)('A' + num);
+		return "" + c;
+	}
+
+}
+
